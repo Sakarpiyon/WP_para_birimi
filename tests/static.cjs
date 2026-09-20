@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const main=read('arslan-currency-manager.php'),rates=read('includes/Rates.php'),products=read('includes/Products.php'),admin=read('includes/Admin.php');
+const dashboard=read('admin/views/dashboard.php'),about=read('admin/views/about.php');
+assert.ok(main.includes('Plugin Name: Para Birimi ve Günlük Kur Takip')&&main.includes("ACM_VERSION', '1.0.0'"));
+assert.ok(main.includes('acm_get_active_rate')&&main.includes('acm_convert_to_try'));
+assert.ok(rates.includes('ForexSelling')&&rates.includes('LIBXML_NONET'));
+assert.ok(rates.includes('function supported')&&rates.includes('$value/$unit')&&rates.includes('add_currency')&&rates.includes('remove_currency'));
+const plugin=read('includes/Plugin.php');assert.ok(plugin.includes("'09:00'")&&plugin.includes("'16:45'")&&plugin.includes("'Europe/Istanbul'")&&plugin.includes('DAY_IN_SECONDS')&&plugin.includes('15*MINUTE_IN_SECONDS')&&plugin.includes('$attempt>=5'));
+assert.ok(products.includes("'_acm_source_currency'")&&products.includes('woocommerce_product_bulk_edit_save'));
+assert.ok(products.includes('set_regular_price')&&products.includes('set_sale_price'));
+assert.ok(products.includes('woocommerce_variation_options_pricing')&&products.includes('woocommerce_checkout_create_order_line_item'));
+assert.ok(products.includes('COALESCE(NULLIF')&&products.includes("'TRY')"),'Meta bilgisi olmayan mevcut ürünler sıralamada korunmalı');
+assert.ok(admin.includes('wp_dashboard_setup')&&admin.includes("2*DAY_IN_SECONDS"));
+assert.ok(admin.includes('add_menu_page')&&!admin.includes("add_submenu_page('woocommerce'"));
+assert.ok(dashboard.includes('Para Birimine Göre Ürünler')&&dashboard.includes('Yayında')&&dashboard.includes('Pasif'));
+assert.ok(about.includes('Oğuz GÜLAY')&&about.includes('https://www.linkedin.com/in/oguzgulay/'));
+console.log('PASS: currency API, safe TCMB parser, source prices, TL mirrors, bulk edit and stale-rate dashboard warning.');
